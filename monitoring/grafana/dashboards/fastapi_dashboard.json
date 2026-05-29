@@ -1,0 +1,17 @@
+{
+  "title": "FastAPI Monitoring",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Total Requests per Second",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[1m])) by (status)",
+          "legendFormat": "{{status}}"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    }
+  ],
+  "schemaVersion": 36
+}
