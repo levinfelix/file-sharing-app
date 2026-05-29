@@ -23,6 +23,9 @@ jobs:
         username: ${{ secrets.AWS_USER }}
         key: ${{ secrets.AWS_SSH_KEY }}
         script: |
-          cd ~/file-sharing-app
+          if [ ! -d "file-sharing-app" ]; then
+            git clone https://github.com/${{ github.repository }}.git file-sharing-app
+          fi
+          cd file-sharing-app
           git pull origin main
           docker compose up -d --build
