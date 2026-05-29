@@ -13,6 +13,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - fileshare_net
+    restart: always
 
   app:
     build:
@@ -26,6 +27,7 @@ services:
       - db
     networks:
       - fileshare_net
+    restart: always
 
   nginx:
     build:
@@ -37,6 +39,7 @@ services:
       - app
     networks:
       - fileshare_net
+    restart: always
 
   prometheus:
     build:
@@ -46,6 +49,7 @@ services:
       - "9090:9090"
     networks:
       - fileshare_net
+    restart: always
 
   grafana:
     build:
@@ -57,6 +61,7 @@ services:
       - prometheus
     networks:
       - fileshare_net
+    restart: always
 
 volumes:
   postgres_data:
